@@ -1,5 +1,6 @@
 package dev.steampad;
 
+import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 
 /** The SteamPad X menu. */
@@ -21,11 +22,24 @@ public class MainScreen extends PadScreen {
             Config.cursorSpeed = Config.cursorSpeed >= 1000 ? 300 : Config.cursorSpeed + 100;
             refresh();
         });
-        button("Invert look: " + (Config.invertY ? "On" : "Off"), x, 153, 200, () -> {
+        button("Invert look: " + (Config.invertY ? "On" : "Off"), x, 153, 98, () -> {
             Config.invertY = !Config.invertY;
             refresh();
         });
+        button("Battery: " + (Config.batteryHud ? "On" : "Off"), x + 102, 153, 98, () -> {
+            Config.batteryHud = !Config.batteryHud;
+            refresh();
+        });
         button("Done", x, 183, 200, this::close);
+    }
+
+    @Override
+    public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
+        super.render(ctx, mouseX, mouseY, delta);
+        // Top right: controller, then its battery.
+        Icons.controller(ctx, width - 80, 6);
+        Icons.battery(ctx, width - 52, 10);
+        ctx.drawText(textRenderer, Icons.text(), width - 52, 22, 0xFFFFFF, true);
     }
 
     private void refresh() {

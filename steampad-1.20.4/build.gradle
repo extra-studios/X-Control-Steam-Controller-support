@@ -5,7 +5,12 @@ plugins {
 version = project.mod_version
 group = 'dev.steampad'
 
+repositories { mavenCentral() }
+
 dependencies {
+    // Reads the controller battery. Bundled inside the mod jar; JNA already ships with Minecraft.
+    implementation "org.hid4java:hid4java:0.8.0"
+    include "org.hid4java:hid4java:0.8.0"
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
