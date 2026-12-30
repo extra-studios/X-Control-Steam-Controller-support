@@ -9,6 +9,12 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 
 @Mixin(HandledScreen.class)
 public interface HandledScreenAccessor {
+    @Accessor("x")
+    int steampad$getX();
+
+    @Accessor("y")
+    int steampad$getY();
+
     @Accessor("focusedSlot")
     Slot steampad$getFocusedSlot();
 

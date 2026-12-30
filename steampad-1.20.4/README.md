@@ -1,4 +1,7 @@
-# SteamPad
+# SteamPad X 1.0.1
+
+Open **SteamPad X** from the button in the top-left of the title or pause screen to see the controller guide, rebind buttons and change settings.
+In menus, the left stick or D-pad jumps between buttons and slots. LB/RB change creative tabs. The table below shows the default layout.
 
 Steam Controller support for Minecraft Java 1.20.4 (Fabric), with a console-style layout.
 
@@ -6,7 +9,7 @@ Steam Controller support for Minecraft Java 1.20.4 (Fabric), with a console-styl
 
 | Controller | In game | In menus |
 |---|---|---|
-| Left stick | Move (analogue) | Move cursor |
+| Left stick | Move (analogue) | Jump between buttons |
 | Right stick | Look | Scroll |
 | A | Jump (double-tap to fly in Creative) | Click / drag |
 | B | Sneak toggle (hold when flying, swimming, riding) | Back |
@@ -17,7 +20,7 @@ Steam Controller support for Minecraft Java 1.20.4 (Fabric), with a console-styl
 | Left stick click | Sprint | |
 | Right stick click | Sneak / fly down (hold) | |
 | D-pad up / down | Change view / drop item | |
-| D-pad left / right | Swap off-hand / chat | |
+| D-pad left / right | Emote (see below) / chat | |
 | Start / Back | Pause / player list (hold) | Start closes |
 
 ## Setup
@@ -25,10 +28,15 @@ Steam Controller support for Minecraft Java 1.20.4 (Fabric), with a console-styl
 1. Install Fabric Loader for 1.20.4 and put the jar in your `mods` folder. Fabric API is not needed.
 2. In Steam, choose **Games > Add a Non-Steam Game** and add your launcher.
 3. In that entry's controller settings, pick the **Gamepad** template (not "Keyboard and Mouse").
-4. Optional: set the right trackpad to **Mouse** for aiming, and bind the rear buttons.
+4. Under **Edit Layout**, set **Right Trackpad Behavior** to **Mouse** so it works as a normal trackpad, and set **Gyro Behavior** to **None**. Optionally, bind the rear buttons.
 5. Start the launcher from Steam, then start the game.
 
 Settings are in `config/steampad.properties`.
+
+Controller buttons are separate from your keyboard controls. The mod does not change your key bindings or other mods' bindings.
+
+Minecraft Java has no emotes. To use D-pad left, add `emoteKey=<binding id>` to the settings file, using the id of an emote mod's key binding.
+For example, `emoteKey=key.swapHands` makes it swap off-hand. Look in `options.txt` for ids (the text after `key_`).
 
 ## Building
 

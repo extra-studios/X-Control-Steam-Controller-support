@@ -21,6 +21,8 @@ public final class Controller {
         }
         if (!mc.isWindowFocused() || mc.getOverlay() != null) return;
 
+        if (mc.currentScreen instanceof BindScreen binds && binds.capture()) return;
+
         if (mc.currentScreen != null) MenuControls.update(mc, mc.currentScreen, seconds);
         else if (mc.player != null) GameControls.update(mc, seconds);
     }

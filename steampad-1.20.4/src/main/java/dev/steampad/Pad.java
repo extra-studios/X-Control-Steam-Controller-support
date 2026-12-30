@@ -13,6 +13,12 @@ public final class Pad {
     private static final boolean[] blocked = new boolean[COUNT];
     public static float leftX, leftY, rightX, rightY;
 
+    /** First button that went down this frame, or -1. Used by the rebind screen. */
+    public static int anyPressed() {
+        for (int i = 0; i < COUNT; i++) if (pressed(i)) return i;
+        return -1;
+    }
+
     public static void poll() {
         System.arraycopy(now, 0, before, 0, COUNT);
         boolean found = false;
@@ -45,7 +51,7 @@ public final class Pad {
         for (int i = 0; i < COUNT; i++) blocked[i] = now[i];
     }
 
-    public static boolean held(int b) { return now[b] && !blocked[b]; }
-    public static boolean pressed(int b) { return now[b] && !before[b] && !blocked[b]; }
-    public static boolean released(int b) { return !now[b] && before[b] && !blocked[b]; }
+    public static boolean held(int b) { return b >= 0 && now[b] && !blocked[b]; }
+    public static boolean pressed(int b) { return b >= 0 && now[b] && !before[b] && !blocked[b]; }
+    public static boolean released(int b) { return b >= 0 && !now[b] && before[b] && !blocked[b]; }
 }
