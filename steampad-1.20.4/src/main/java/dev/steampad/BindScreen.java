@@ -9,7 +9,7 @@ public class BindScreen extends PadScreen {
     private Action waiting;
 
     public BindScreen(Screen parent) {
-        super(parent, "SteamPad X: Rebind");
+        super(parent, "Rebind");
     }
 
     @Override
@@ -55,6 +55,11 @@ public class BindScreen extends PadScreen {
         if (keyCode == GLFW.GLFW_KEY_DELETE) waiting.button = -1;
         finish(); // Escape or any other key cancels
         return true;
+    }
+
+    @Override
+    protected void drawHeader(DrawContext ctx) {
+        drawLogo(ctx, width / 2 - 21, 1, 42); // smaller so every binding fits
     }
 
     @Override

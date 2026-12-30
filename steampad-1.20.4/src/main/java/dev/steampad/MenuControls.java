@@ -89,8 +89,11 @@ final class MenuControls {
             if (slot != null) handled.steampad$onMouseClick(slot, slot.id, 0, SlotActionType.QUICK_MOVE);
         }
 
-        // A = left click (and drag), X = right click (split stack / place one).
+        // A or right trigger = left click (and drag), X = right click (split stack / place one).
         click(screen, GLFW_GAMEPAD_BUTTON_A, GLFW_MOUSE_BUTTON_LEFT, x, y, moved, (px - oldX) * sx, (py - oldY) * sy);
+        if (mc.currentScreen == screen) {
+            click(screen, Pad.RT, GLFW_MOUSE_BUTTON_LEFT, x, y, moved, (px - oldX) * sx, (py - oldY) * sy);
+        }
         if (mc.currentScreen == screen) {
             click(screen, GLFW_GAMEPAD_BUTTON_X, GLFW_MOUSE_BUTTON_RIGHT, x, y, moved, (px - oldX) * sx, (py - oldY) * sy);
         }

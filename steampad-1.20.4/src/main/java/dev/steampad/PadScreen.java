@@ -9,7 +9,8 @@ import net.minecraft.util.Identifier;
 
 /** Shared parts of the SteamPad X screens: logo, title and buttons. */
 public abstract class PadScreen extends Screen {
-    public static final Identifier ICON = new Identifier("steampad", "icon.png");
+    private static final Identifier LOGO = new Identifier("steampad", "textures/gui/logo.png");
+    private static final int LOGO_H = 166;
     protected final Screen parent;
 
     protected PadScreen(Screen parent, String title) {
@@ -24,11 +25,22 @@ public abstract class PadScreen extends Screen {
     @Override
     public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
         super.render(ctx, mouseX, mouseY, delta);
-        int textWidth = textRenderer.getWidth(title);
-        int x = (width - textWidth - 28) / 2;
+        drawHeader(ctx);
+    }
+
+    /** Big logo with a small word underneath. */
+    protected void drawHeader(DrawContext ctx) {
+        drawLogo(ctx, width / 2 - 39, 1, 78);
+        ctx.getMatrices().push();
+        ctx.getMatrices().translate(width / 2f, 55, 0);
+        ctx.getMatrices().scale(0.75f, 0.75f, 1);
+        ctx.drawCenteredTextWithShadow(textRenderer, title, 0, 0, 0xFFFFFF);
+        ctx.getMatrices().pop();
+    }
+
+    static void drawLogo(DrawContext ctx, int x, int y, int w) {
         RenderSystem.enableBlend();
-        ctx.drawTexture(ICON, x, 4, 24, 24, 0, 0, 128, 128, 128, 128);
-        ctx.drawText(textRenderer, title, x + 28, 12, 0xFFFFFF, true);
+        ctx.drawTexture(LOGO, x, y, w, w * LOGO_H / 256, 0, 0, 256, LOGO_H, 256, LOGO_H);
     }
 
     @Override

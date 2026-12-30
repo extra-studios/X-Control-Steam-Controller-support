@@ -23,7 +23,7 @@ public class GuideScreen extends PadScreen {
             {GLFW_GAMEPAD_BUTTON_RIGHT_THUMB, 942, 290}, {GLFW_GAMEPAD_BUTTON_A, 1173, 298}};
 
     public GuideScreen(Screen parent) {
-        super(parent, "SteamPad X: Controls");
+        super(parent, "Controls");
     }
 
     @Override
@@ -34,9 +34,9 @@ public class GuideScreen extends PadScreen {
     @Override
     public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
         super.render(ctx, mouseX, mouseY, delta);
-        int w = Math.max(100, Math.min(width - 210, (height - 62) * 1470 / 1070));
+        int w = Math.max(100, Math.min(width - 210, (height - 91) * 1470 / 1070));
         int h = w * 1070 / 1470;
-        int x = (width - w) / 2, y = 32;
+        int x = (width - w) / 2, y = 63;
         RenderSystem.enableBlend();
         ctx.drawTexture(ART, x, y, w, h, 0, 0, 735, 536, 735, 536);
         side(ctx, LEFT, x, y, w, h, true);
@@ -44,7 +44,7 @@ public class GuideScreen extends PadScreen {
     }
 
     private void side(DrawContext ctx, int[][] points, int x, int y, int w, int h, boolean left) {
-        int gap = Math.max(10, (height - 62) / points.length);
+        int gap = Math.max(10, (height - 95) / points.length);
         for (int i = 0; i < points.length; i++) {
             int button = points[i][0];
             int px = x + points[i][1] * w / 1470, py = y + points[i][2] * h / 1070;
