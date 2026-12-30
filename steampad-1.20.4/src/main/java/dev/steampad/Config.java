@@ -17,6 +17,9 @@ public final class Config {
     public static float deadzone = 0.18f;
     public static boolean invertY = false;
     public static boolean batteryHud = true;
+    public static boolean batteryWarning = true;
+    public static boolean contextPrompts = true, haptics = true;
+    public static boolean setupDone = false;  // first-start choices made
     public static float hudScale = 1f, hudX = 0f, hudY = 0f;
     public static int iconStyle = 0;
     public static boolean overlay = false;
@@ -44,6 +47,10 @@ public final class Config {
         deadzone = Math.max(0f, Math.min(0.9f, number(p, "deadzone", deadzone)));
         invertY = Boolean.parseBoolean(p.getProperty("invertY", "false"));
         batteryHud = Boolean.parseBoolean(p.getProperty("batteryHud", "true"));
+        batteryWarning = Boolean.parseBoolean(p.getProperty("batteryWarning", "true"));
+        contextPrompts = Boolean.parseBoolean(p.getProperty("contextPrompts", "true"));
+        haptics = Boolean.parseBoolean(p.getProperty("haptics", "true"));
+        setupDone = Boolean.parseBoolean(p.getProperty("setupDone", "false"));
         hudScale = Math.max(0.5f, Math.min(2.5f, number(p, "hudScale", hudScale)));
         hudX = Math.max(0f, Math.min(1f, number(p, "hudX", hudX)));
         hudY = Math.max(0f, Math.min(1f, number(p, "hudY", hudY)));
@@ -67,6 +74,10 @@ public final class Config {
         p.setProperty("deadzone", String.valueOf(deadzone));
         p.setProperty("invertY", String.valueOf(invertY));
         p.setProperty("batteryHud", String.valueOf(batteryHud));
+        p.setProperty("batteryWarning", String.valueOf(batteryWarning));
+        p.setProperty("contextPrompts", String.valueOf(contextPrompts));
+        p.setProperty("haptics", String.valueOf(haptics));
+        p.setProperty("setupDone", String.valueOf(setupDone));
         p.setProperty("hudScale", String.valueOf(hudScale));
         p.setProperty("hudX", String.valueOf(hudX));
         p.setProperty("hudY", String.valueOf(hudY));

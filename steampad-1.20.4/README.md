@@ -1,4 +1,6 @@
-# SteamPad X 1.0.7
+# SteamPad X 1.1.0
+
+New in 1.1.0: button prompts, haptics (taking damage, breaking blocks) and a low battery warning at 15%. Choose them on first start, or later under **Prompts, haptics...**.
 
 Open **SteamPad X** from the button in the top-left of the title or pause screen to see the controller guide, rebind buttons and change settings.
 In menus, the left stick or D-pad jumps between buttons and slots. LB/RB change creative tabs. The table below shows the default layout.

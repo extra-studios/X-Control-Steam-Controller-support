@@ -28,7 +28,8 @@ public class MainScreen extends PadScreen {
         });
         button("Battery...", x + 102, 153, 98, () -> client.setScreen(new HudScreen(this)));
         button("Input overlay", x, 175, 200, () -> client.setScreen(new OverlayScreen(this)));
-        button("Done", x, 197, 200, this::close);
+        button("Prompts, haptics...", x, 197, 132, () -> client.setScreen(new FeedbackScreen(this, false)));
+        button("Done", x + 136, 197, 64, this::close);
     }
 
     @Override

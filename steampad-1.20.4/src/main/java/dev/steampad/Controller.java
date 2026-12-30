@@ -2,6 +2,7 @@ package dev.steampad;
 
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.screen.TitleScreen;
 
 /** Called once per frame. */
 public final class Controller {
@@ -15,6 +16,10 @@ public final class Controller {
 
         Battery.start();
         Pad.poll();
+        if (!Config.setupDone && mc.getOverlay() == null && mc.currentScreen instanceof TitleScreen title) {
+            mc.setScreen(new FeedbackScreen(title, true));
+        }
+        Feedback.update(mc);
         if (mc.currentScreen != lastScreen) {
             Pad.blockHeld();
             GameControls.release(mc);

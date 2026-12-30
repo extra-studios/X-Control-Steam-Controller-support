@@ -11,6 +11,7 @@ public final class Pad {
     private static final boolean[] now = new boolean[COUNT];
     private static final boolean[] before = new boolean[COUNT];
     private static final boolean[] blocked = new boolean[COUNT];
+    public static boolean connected;
     public static float leftX, leftY, rightX, rightY;
 
     /** First button that went down this frame, or -1. Used by the rebind screen. */
@@ -25,6 +26,7 @@ public final class Pad {
         for (int id = GLFW.GLFW_JOYSTICK_1; id <= GLFW.GLFW_JOYSTICK_LAST && !found; id++) {
             found = GLFW.glfwJoystickIsGamepad(id) && GLFW.glfwGetGamepadState(id, STATE);
         }
+        connected = found;
         for (int i = 0; i <= GLFW.GLFW_GAMEPAD_BUTTON_LAST; i++) {
             now[i] = found && STATE.buttons(i) == GLFW.GLFW_PRESS;
         }
