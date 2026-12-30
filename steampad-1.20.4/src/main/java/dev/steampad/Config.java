@@ -17,6 +17,10 @@ public final class Config {
     public static float deadzone = 0.18f;
     public static boolean invertY = false;
     public static boolean batteryHud = true;
+    public static boolean overlay = false;
+    public static int overlayColor = 0x7ED957;
+    public static int overlaySize = 100;     // width in GUI pixels
+    public static float overlayX = 1f, overlayY = 0f;
     public static String emoteKey = "";      // key binding id used by the Emote action
 
     private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("steampad.properties");
@@ -38,6 +42,11 @@ public final class Config {
         deadzone = Math.max(0f, Math.min(0.9f, number(p, "deadzone", deadzone)));
         invertY = Boolean.parseBoolean(p.getProperty("invertY", "false"));
         batteryHud = Boolean.parseBoolean(p.getProperty("batteryHud", "true"));
+        overlay = Boolean.parseBoolean(p.getProperty("overlay", "false"));
+        overlayColor = (int) number(p, "overlayColor", overlayColor) & 0xFFFFFF;
+        overlaySize = Math.max(60, Math.min(200, (int) number(p, "overlaySize", overlaySize)));
+        overlayX = Math.max(0f, Math.min(1f, number(p, "overlayX", overlayX)));
+        overlayY = Math.max(0f, Math.min(1f, number(p, "overlayY", overlayY)));
         emoteKey = p.getProperty("emoteKey", "").trim();
         for (Action a : Action.values()) {
             int b = (int) number(p, key(a), a.fallback);
@@ -52,6 +61,11 @@ public final class Config {
         p.setProperty("deadzone", String.valueOf(deadzone));
         p.setProperty("invertY", String.valueOf(invertY));
         p.setProperty("batteryHud", String.valueOf(batteryHud));
+        p.setProperty("overlay", String.valueOf(overlay));
+        p.setProperty("overlayColor", String.valueOf(overlayColor));
+        p.setProperty("overlaySize", String.valueOf(overlaySize));
+        p.setProperty("overlayX", String.valueOf(overlayX));
+        p.setProperty("overlayY", String.valueOf(overlayY));
         p.setProperty("emoteKey", emoteKey);
         for (Action a : Action.values()) p.setProperty(key(a), String.valueOf(a.button));
         try (Writer w = Files.newBufferedWriter(FILE)) {

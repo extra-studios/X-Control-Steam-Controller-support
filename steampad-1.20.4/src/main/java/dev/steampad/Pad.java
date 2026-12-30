@@ -51,6 +51,9 @@ public final class Pad {
         for (int i = 0; i < COUNT; i++) blocked[i] = now[i];
     }
 
+    /** Physically down right now, for the overlay (ignores menu blocking). */
+    public static boolean down(int b) { return b >= 0 && now[b]; }
+
     public static boolean held(int b) { return b >= 0 && now[b] && !blocked[b]; }
     public static boolean pressed(int b) { return b >= 0 && now[b] && !before[b] && !blocked[b]; }
     public static boolean released(int b) { return b >= 0 && !now[b] && before[b] && !blocked[b]; }

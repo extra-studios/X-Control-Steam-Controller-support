@@ -30,7 +30,8 @@ public class MainScreen extends PadScreen {
             Config.batteryHud = !Config.batteryHud;
             refresh();
         });
-        button("Done", x, 183, 200, this::close);
+        button("Input overlay", x, 175, 200, () -> client.setScreen(new OverlayScreen(this)));
+        button("Done", x, 197, 200, this::close);
     }
 
     @Override
