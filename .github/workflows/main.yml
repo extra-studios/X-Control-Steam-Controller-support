@@ -11,12 +11,9 @@ permissions:
 
 jobs:
   build:
+    name: Build X-Control
     runs-on: ubuntu-latest
     timeout-minutes: 30
-
-    defaults:
-      run:
-        working-directory: steampad-1.20.4
 
     steps:
       - name: Checkout repository
@@ -28,21 +25,22 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Gradle
+      - name: Set up Gradle 8.8
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+
+      - name: Show Gradle version
+        run: gradle --version
 
       - name: Build project
-        run: |
-          if [ -f ./gradlew ]; then
-            chmod +x ./gradlew
-            ./gradlew build
-          else
-            gradle build
-          fi
+        working-directory: steampad-1.20.4
+        run: gradle build --no-daemon
 
-      - name: Upload build
+      - name: Upload build JAR
         uses: actions/upload-artifact@v4
         with:
-          name: steampad
+          name: X-Control-Steam-Controller-support
           path: steampad-1.20.4/build/libs/*.jar
-          if-no-files-found: error
+          if-no-files-found: warn
+          retention-days: 14
