@@ -1,4 +1,4 @@
-```yaml
+
 name: build
 
 on:
@@ -46,4 +46,3 @@ jobs:
           name: steampad
           path: steampad-1.20.4/build/libs/*.jar
           if-no-files-found: error
-```
