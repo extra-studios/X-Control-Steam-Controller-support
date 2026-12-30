@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "steampad",
+  "version": "${version}",
+  "name": "SteamPad X",
+  "icon": "assets/steampad/icon.png",
+  "description": "Console-style Steam Controller support.",
+  "environment": "client",
+  "mixins": ["steampad.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "1.20.1",
+    "java": ">=17"
+  }
+}
