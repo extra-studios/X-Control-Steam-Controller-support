@@ -15,16 +15,16 @@ public final class Icons {
         ctx.drawTexture(CONTROLLER, x, y, 32, 23, 0, 0, 128, 93, 128, 93);
     }
 
-    /** 24 x 12 battery: black outline, white inside, four bars. */
+    /** 24 x 12 solid white battery silhouette with charge bars. */
     public static void battery(DrawContext ctx, int x, int y) {
-        int black = 0xFF000000;
-        ctx.fill(x + 1, y, x + 21, y + 12, black);
-        ctx.fill(x, y + 1, x + 22, y + 11, black);
-        ctx.fill(x + 22, y + 3, x + 24, y + 9, black);
-        ctx.fill(x + 2, y + 2, x + 20, y + 10, 0xFFFFFFFF);
+        int white = 0xFFFFFFFF;
+        ctx.fill(x + 1, y, x + 21, y + 12, white);
+        ctx.fill(x, y + 1, x + 22, y + 11, white);
+        ctx.fill(x + 22, y + 3, x + 24, y + 9, white);
+        ctx.fill(x + 2, y + 2, x + 20, y + 10, 0xFF202020);
         int level = Battery.percent;
         int bars = level <= 0 ? 0 : (level + 24) / 25;
-        int color = level <= 20 ? 0xFFE04040 : 0xFFF8CC46;
+        int color = level <= 20 ? 0xFFE04040 : white;
         for (int i = 0; i < bars; i++) ctx.fill(x + 4 + i * 4, y + 3, x + 7 + i * 4, y + 9, color);
     }
 
