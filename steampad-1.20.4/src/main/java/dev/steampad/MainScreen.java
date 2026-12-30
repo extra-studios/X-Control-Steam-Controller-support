@@ -38,9 +38,9 @@ public class MainScreen extends PadScreen {
     public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
         super.render(ctx, mouseX, mouseY, delta);
         // Top right: controller, then its battery.
-        Icons.controller(ctx, width - 80, 6);
-        Icons.battery(ctx, width - 52, 10);
-        ctx.drawText(textRenderer, Icons.text(), width - 52, 22, 0xFFFFFF, true);
+        Icons.controller(ctx, width - 104, 5);
+        Icons.battery(ctx, width - 68, 11);
+        ctx.drawText(textRenderer, Icons.text(), width - 41, 13, 0xFFFFFF, true);
     }
 
     private void refresh() {
