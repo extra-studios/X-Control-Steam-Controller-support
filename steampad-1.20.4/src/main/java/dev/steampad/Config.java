@@ -17,6 +17,8 @@ public final class Config {
     public static float deadzone = 0.18f;
     public static boolean invertY = false;
     public static boolean batteryHud = true;
+    public static float hudScale = 1f, hudX = 0f, hudY = 0f;
+    public static int iconStyle = 0;
     public static boolean overlay = false;
     public static int overlayColor = 0x7ED957;
     public static int overlaySize = 100;     // width in GUI pixels
@@ -42,6 +44,10 @@ public final class Config {
         deadzone = Math.max(0f, Math.min(0.9f, number(p, "deadzone", deadzone)));
         invertY = Boolean.parseBoolean(p.getProperty("invertY", "false"));
         batteryHud = Boolean.parseBoolean(p.getProperty("batteryHud", "true"));
+        hudScale = Math.max(0.5f, Math.min(2.5f, number(p, "hudScale", hudScale)));
+        hudX = Math.max(0f, Math.min(1f, number(p, "hudX", hudX)));
+        hudY = Math.max(0f, Math.min(1f, number(p, "hudY", hudY)));
+        iconStyle = Math.max(0, Math.min(Icons.STYLES.length - 1, (int) number(p, "iconStyle", iconStyle)));
         overlay = Boolean.parseBoolean(p.getProperty("overlay", "false"));
         overlayColor = (int) number(p, "overlayColor", overlayColor) & 0xFFFFFF;
         overlaySize = Math.max(60, Math.min(200, (int) number(p, "overlaySize", overlaySize)));
@@ -61,6 +67,10 @@ public final class Config {
         p.setProperty("deadzone", String.valueOf(deadzone));
         p.setProperty("invertY", String.valueOf(invertY));
         p.setProperty("batteryHud", String.valueOf(batteryHud));
+        p.setProperty("hudScale", String.valueOf(hudScale));
+        p.setProperty("hudX", String.valueOf(hudX));
+        p.setProperty("hudY", String.valueOf(hudY));
+        p.setProperty("iconStyle", String.valueOf(iconStyle));
         p.setProperty("overlay", String.valueOf(overlay));
         p.setProperty("overlayColor", String.valueOf(overlayColor));
         p.setProperty("overlaySize", String.valueOf(overlaySize));

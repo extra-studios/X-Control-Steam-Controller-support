@@ -26,10 +26,7 @@ public class MainScreen extends PadScreen {
             Config.invertY = !Config.invertY;
             refresh();
         });
-        button("Battery: " + (Config.batteryHud ? "On" : "Off"), x + 102, 153, 98, () -> {
-            Config.batteryHud = !Config.batteryHud;
-            refresh();
-        });
+        button("Battery...", x + 102, 153, 98, () -> client.setScreen(new HudScreen(this)));
         button("Input overlay", x, 175, 200, () -> client.setScreen(new OverlayScreen(this)));
         button("Done", x, 197, 200, this::close);
     }
@@ -38,9 +35,9 @@ public class MainScreen extends PadScreen {
     public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
         super.render(ctx, mouseX, mouseY, delta);
         // Top right: controller, then its battery.
-        Icons.controller(ctx, width - 104, 5);
-        Icons.battery(ctx, width - 68, 11);
-        ctx.drawText(textRenderer, Icons.text(), width - 41, 13, 0xFFFFFF, true);
+        Icons.controller(ctx, width - 96, 5);
+        Icons.battery(ctx, width - 60, 12);
+        ctx.drawText(textRenderer, Icons.text(), width - 40, 13, 0xFFFFFF, true);
     }
 
     private void refresh() {
