@@ -11,7 +11,9 @@ import org.hid4java.HidServicesSpecification;
  */
 public final class Battery {
     public static volatile int percent = -1;
-    public static volatile boolean charging;
+    public static volatile boolean charging, wired;
+    /** True while the controller in use is an Xbox one. */
+    public static volatile boolean xbox;
     private static boolean started;
 
     public static synchronized void start() {
@@ -29,11 +31,16 @@ public final class Battery {
             HidServices services = HidManager.getHidServices(spec);
             HidDevice pad = null; // the one that reported its battery
             long nextCheck = 0;
+            int slot = -1; // XInput slot of an Xbox controller
             while (true) {
                 if (System.currentTimeMillis() >= nextCheck) {
                     pad = null;
+                    boolean steamHardware = false, microsoftPad = false;
                     for (HidDevice d : services.getAttachedHidDevices()) {
                         int product = d.getProductId() & 0xFFFF;
+                        if ((d.getVendorId() & 0xFFFF) == 0x045E && d.getUsagePage() == 1
+                                && (d.getUsage() == 4 || d.getUsage() == 5) && product != 0x028E) microsoftPad = true;
+                        if ((d.getVendorId() & 0xFFFF) == 0x28DE && product >= 0x1302 && product <= 0x1305) steamHardware = true;
                         if ((d.getVendorId() & 0xFFFF) != 0x28DE || product < 0x1302 || product > 0x1305) continue;
                         if ((d.getUsagePage() & 0xFFFF) != 0xFF00 || !d.open()) continue;
                         boolean found;
@@ -47,10 +54,30 @@ public final class Battery {
                             break;
                         }
                     }
-                    if (pad == null) percent = -1;
+                    slot = pad == null ? Xbox.slot() : -1;
+                    // Steam's own virtual pad also shows up in XInput, so rule that out.
+                    xbox = slot >= 0 && (microsoftPad || !steamHardware);
+                    if (xbox) {
+                        Xbox.readBattery(slot);
+                    } else if (pad == null) {
+                        percent = -1;
+                        wired = false;
+                    } else {
+                        wired = false;
+                    }
                     nextCheck = System.currentTimeMillis() + (pad != null ? 30_000 : 10_000);
                 }
-                if (pad != null && System.currentTimeMillis() < rumbleEnd) buzz(pad);
+                if (System.currentTimeMillis() < rumbleEnd) {
+                    if (pad != null) {
+                        buzz(pad);
+                    } else if (xbox) {
+                        while (System.currentTimeMillis() < rumbleEnd) {
+                            Xbox.rumble(slot, strength);
+                            Thread.sleep(20);
+                        }
+                        Xbox.rumble(slot, 0);
+                    }
+                }
                 Thread.sleep(20);
             }
         } catch (Throwable e) {

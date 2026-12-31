@@ -40,7 +40,7 @@ public final class Feedback {
         int level = Battery.percent;
         if (Battery.charging || level > 20) warned = false;
         else if (Config.batteryWarning && !warned && level >= 0 && level <= 15) {
-            mc.getToastManager().add(new PadToast("low_battery", "Controller battery low", level + "% left"));
+            mc.getToastManager().add(new PadToast("low_battery", "Controller battery low", Battery.xbox ? "Charge or swap batteries" : level + "% left"));
             warned = true;
         }
 

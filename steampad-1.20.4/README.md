@@ -1,4 +1,6 @@
-# SteamPad X 1.1.2
+# SteamPad X 1.1.3
+
+New in 1.1.3: Xbox controller support. Buttons work through the standard gamepad input; on Windows it also has haptics, battery level and an XB badge on the battery icon.
 
 New in 1.1.2: controller disconnected popup, a switch for the startup screen (**Prompts, haptics... > Startup screen**) and new controller art on it.
 

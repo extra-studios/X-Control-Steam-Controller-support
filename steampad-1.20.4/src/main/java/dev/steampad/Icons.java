@@ -34,9 +34,15 @@ public final class Icons {
         int bars = level <= 0 ? 0 : (level + 24) / 25;
         int color = level <= 20 ? 0xFFE04040 : white;
         for (int i = 0; i < bars; i++) ctx.fill(x + 2 + i * 3, y + 2, x + 4 + i * 3, y + 7, color);
+        if (Battery.xbox) ButtonIcons.draw(ctx, "xbox", x - 3, y - 9, 12); // badge on the battery's corner
     }
 
     public static String text() {
+        if (Battery.xbox) {
+            if (Battery.wired) return "USB";
+            int level = Battery.percent;
+            return level < 0 ? "--" : level > 60 ? "Full" : level > 15 ? "Med" : level > 5 ? "Low" : "Empty";
+        }
         if (Battery.percent < 0) return "--%";
         return Battery.percent + "%" + (Battery.charging ? " +" : "");
     }
