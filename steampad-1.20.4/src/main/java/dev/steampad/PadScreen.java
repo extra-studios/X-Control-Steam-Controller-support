@@ -3,6 +3,7 @@ package dev.steampad;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
@@ -17,8 +18,8 @@ public abstract class PadScreen extends Screen {
         this.parent = parent;
     }
 
-    protected PadButton button(String text, int x, int y, int w, Runnable action) {
-        return addDrawableChild(new PadButton(text, x, y, w, 20, action));
+    protected ButtonWidget button(String text, int x, int y, int w, Runnable action) {
+        return addDrawableChild(ButtonWidget.builder(Text.literal(text), b -> action.run()).dimensions(x, y, w, 20).build());
     }
 
     @Override

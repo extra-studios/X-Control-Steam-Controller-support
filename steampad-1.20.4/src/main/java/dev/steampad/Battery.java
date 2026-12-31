@@ -27,21 +27,31 @@ public final class Battery {
             HidServicesSpecification spec = new HidServicesSpecification();
             spec.setAutoStart(false);
             HidServices services = HidManager.getHidServices(spec);
+            HidDevice pad = null; // the one that reported its battery
+            long nextCheck = 0;
             while (true) {
-                boolean found = false;
-                for (HidDevice d : services.getAttachedHidDevices()) {
-                    int product = d.getProductId() & 0xFFFF;
-                    if ((d.getVendorId() & 0xFFFF) != 0x28DE || product < 0x1302 || product > 0x1305) continue;
-                    if ((d.getUsagePage() & 0xFFFF) != 0xFF00 || !d.open()) continue;
-                    try {
-                        found = serve(d);
-                    } finally {
-                        d.close();
+                if (System.currentTimeMillis() >= nextCheck) {
+                    pad = null;
+                    for (HidDevice d : services.getAttachedHidDevices()) {
+                        int product = d.getProductId() & 0xFFFF;
+                        if ((d.getVendorId() & 0xFFFF) != 0x28DE || product < 0x1302 || product > 0x1305) continue;
+                        if ((d.getUsagePage() & 0xFFFF) != 0xFF00 || !d.open()) continue;
+                        boolean found;
+                        try {
+                            found = read(d);
+                        } finally {
+                            d.close();
+                        }
+                        if (found) {
+                            pad = d;
+                            break;
+                        }
                     }
-                    if (found) break;
+                    if (pad == null) percent = -1;
+                    nextCheck = System.currentTimeMillis() + (pad != null ? 30_000 : 10_000);
                 }
-                percent = -1;
-                Thread.sleep(found ? 1_000 : 10_000);
+                if (pad != null && System.currentTimeMillis() < rumbleEnd) buzz(pad);
+                Thread.sleep(20);
             }
         } catch (Throwable e) {
             percent = -1;
@@ -60,33 +70,36 @@ public final class Battery {
         rumbleEnd = now + millis;
     }
 
-    /** Stays on the controller while it keeps reporting. Returns false if it never sent a battery report. */
-    private static boolean serve(HidDevice d) throws InterruptedException {
+    /** The report only arrives every few seconds, so wait for it among the input reports. */
+    private static boolean read(HidDevice d) {
         byte[] data = new byte[64];
-        boolean found = false, buzzing = false;
-        long lastReport = System.currentTimeMillis(), lastSend = 0;
-        while (true) {
-            long now = System.currentTimeMillis();
-            int n = d.read(data, 20);
-            if (n < 0) return found;
+        long end = System.currentTimeMillis() + 5000;
+        while (System.currentTimeMillis() < end) {
+            int n = d.read(data, 500);
+            if (n < 0) return false;
             if (n >= 3 && data[0] == 0x43 && data[2] >= 0 && data[2] <= 100) {
                 percent = data[2];
                 charging = data[1] == 2;
-                found = true;
-                lastReport = now;
+                return true;
             }
-            if (now - lastReport > (found ? 60_000 : 5_000)) return found;
-            if (!found) continue;
-            if (now < rumbleEnd) {
-                if (now - lastSend >= 40) {
-                    send(d, strength);
-                    lastSend = now;
-                    buzzing = true;
-                }
-            } else if (buzzing) {
-                send(d, 0);
-                buzzing = false;
+        }
+        return false;
+    }
+
+    /** Opens the controller just long enough to buzz, then lets go. */
+    private static void buzz(HidDevice d) throws InterruptedException {
+        if (!d.open()) {
+            rumbleEnd = 0;
+            return;
+        }
+        try {
+            while (System.currentTimeMillis() < rumbleEnd) {
+                send(d, strength);
+                Thread.sleep(40);
             }
+            send(d, 0);
+        } finally {
+            d.close();
         }
     }
 

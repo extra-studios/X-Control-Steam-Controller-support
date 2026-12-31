@@ -13,11 +13,10 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Shown between the normal loading screen and the title screen: SteamPad X and the controller side by side, Mojang Studios in the corner. Mod resources are not
- * ready this early, so our pictures are read straight from the jar. The Mojang logo is the game's own texture.
+ * Shown between the normal loading screen and the title screen: SteamPad X and the controller side by side. Mod resources are not
+ * ready this early, so our pictures are read straight from the jar.
  */
 public final class LoadingScreen {
-    private static final Identifier MOJANG = new Identifier("textures/gui/title/mojangstudios.png");
     private static final Map<String, Identifier> TEXTURES = new HashMap<>();
 
     public static void render(DrawContext ctx, float alpha) {
@@ -27,8 +26,6 @@ public final class LoadingScreen {
         ctx.getMatrices().push();
         ctx.getMatrices().translate(0, 0, 100);
         fill(ctx, 0, 0, w, h, 0x0E0E0E, alpha);
-        fill(ctx, w - 108, h - 48, w - 8, h - 8, 0xE31B2D, alpha);
-        ctx.getMatrices().push();
         ctx.getMatrices().translate(w / 2f, h / 2f, 0);
         ctx.getMatrices().scale(s, s, 1);
         // From here on, units are design pixels measured from the middle of the screen.
@@ -40,13 +37,7 @@ public final class LoadingScreen {
         picture(ctx, "brand", -592, -185, 552, 360, 331, 216);
         picture(ctx, "pad", 82, -171, 510, 328, 306, 197);
 
-        // The game stores its wordmark as two halves, stacked, and draws it with additive blending.
-        ctx.getMatrices().pop(); // back to screen units for the corner
-        RenderSystem.blendFunc(770, 1);
-        ctx.drawTexture(MOJANG, w - 102, h - 39, 44, 22, -0.0625f, 0, 120, 60, 120, 120);
-        ctx.drawTexture(MOJANG, w - 58, h - 39, 44, 22, 0.0625f, 60, 120, 60, 120, 120);
-        ctx.draw();
-        RenderSystem.defaultBlendFunc();
+        ctx.getMatrices().pop();
         ctx.setShaderColor(1, 1, 1, 1);
         ctx.getMatrices().pop();
     }

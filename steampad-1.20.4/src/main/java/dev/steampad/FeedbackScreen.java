@@ -27,10 +27,10 @@ public class FeedbackScreen extends PadScreen {
         addDrawableChild(new Card(x + 212, "low_battery", "Battery alert", "A heads-up", "at 15%",
                 () -> Config.batteryWarning, () -> Config.batteryWarning = !Config.batteryWarning));
         if (firstStart) {
-            button("Let\u2019s play!", width / 2 - 80, 172, 160, this::close);
+            keycap("Let\u2019s play!", width / 2 - 80, 172, 160, this::close);
         } else {
-            button("Tune haptics", width / 2 - 154, 172, 150, () -> client.setScreen(new HapticsScreen(this)));
-            button("Done", width / 2 + 4, 172, 150, this::close);
+            keycap("Tune haptics", width / 2 - 154, 172, 150, () -> client.setScreen(new HapticsScreen(this)));
+            keycap("Done", width / 2 + 4, 172, 150, this::close);
         }
     }
 
@@ -39,6 +39,10 @@ public class FeedbackScreen extends PadScreen {
         Config.setupDone = true;
         Config.save();
         super.close();
+    }
+
+    private void keycap(String text, int x, int y, int w, Runnable action) {
+        addDrawableChild(new PadButton(text, x, y, w, 20, action));
     }
 
     @Override
