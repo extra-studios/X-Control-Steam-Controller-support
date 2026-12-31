@@ -12,41 +12,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "21"
-
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.14"
-
-      - name: Find project and build
-        run: |
-          echo "--- Files in this branch ---"
-          git ls-files | head -n 200
-
-          # Prefer the shallowest settings file, then build file
-          file=$(git ls-files | grep -E '(^|/)settings\.gradle(\.kts)?$' | awk -F/ '{print NF, $0}' | sort -n | head -n 1 | cut -d' ' -f2-)
-          if [ -z "$file" ]; then
-            file=$(git ls-files | grep -E '(^|/)build\.gradle(\.kts)?$' | awk -F/ '{print NF, $0}' | sort -n | head -n 1 | cut -d' ' -f2-)
-          fi
-          if [ -z "$file" ]; then
-            echo "No Gradle project found in this branch"
-            exit 1
-          fi
-
-          cd "$(dirname "$file")"
-          echo "Building in $(pwd)"
-          if [ -f gradlew ] && [ -f gradle/wrapper/gradle-wrapper.jar ]; then
-            bash gradlew build --stacktrace
-          else
-            gradle build --stacktrace
-          fi
-
+          gradle-version: "8.10"
+      - name: Build
+        working-directory: steampad-1.20.1
+        run: gradle build --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: mod-jar
-          path: "**/build/libs/*.jar"
+          path: steampad-1.20.1/build/libs/*.jar
           if-no-files-found: error
