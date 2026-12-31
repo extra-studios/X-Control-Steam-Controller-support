@@ -20,10 +20,10 @@ jobs:
         with:
           gradle-version: "8.10"
       - name: Build
-        working-directory: steampad-1.20.1
+        working-directory: steampad-1.20.1/steampad-1.20.1
         run: gradle build --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: mod-jar
-          path: steampad-1.20.1/build/libs/*.jar
+          path: steampad-1.20.1/steampad-1.20.1/build/libs/*.jar
           if-no-files-found: error
