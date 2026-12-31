@@ -54,8 +54,10 @@ public final class Battery {
 
     /** Asks for a short buzz. Strength is 0 to 65535. */
     public static void rumble(int power, int millis) {
+        long now = System.currentTimeMillis();
+        if (now < rumbleEnd && power < strength) return; // a stronger buzz is still playing
         strength = power;
-        rumbleEnd = System.currentTimeMillis() + millis;
+        rumbleEnd = now + millis;
     }
 
     /** Stays on the controller while it keeps reporting. Returns false if it never sent a battery report. */

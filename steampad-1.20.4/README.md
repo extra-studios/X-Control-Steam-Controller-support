@@ -1,4 +1,6 @@
-# SteamPad X 1.1.0
+# SteamPad X 1.1.1
+
+New in 1.1.1: haptic strength and per-event switches (**Prompts, haptics... > Tune haptics**), more haptic events, restyled menus, a new startup loading screen and new loading messages.
 
 New in 1.1.0: button prompts, haptics (taking damage, breaking blocks) and a low battery warning at 15%. Choose them on first start, or later under **Prompts, haptics...**.
 

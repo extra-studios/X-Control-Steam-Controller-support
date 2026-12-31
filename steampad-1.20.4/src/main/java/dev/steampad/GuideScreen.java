@@ -4,7 +4,6 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.screen.narration.NarrationMessageBuilder;
-import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.client.gui.widget.PressableWidget;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
@@ -32,7 +31,7 @@ public class GuideScreen extends PadScreen implements Capturing {
 
     private final List<Label> labels = new ArrayList<>();
     private int selected = -1; // controller button, or -1 for "show everything"
-    private ButtonWidget choose;
+    private PadButton choose;
     private int artX, artW, artH;
 
     public GuideScreen(Screen parent) {
