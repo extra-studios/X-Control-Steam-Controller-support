@@ -19,26 +19,37 @@ import java.util.Map;
 public final class LoadingScreen {
     private static final Map<String, Identifier> TEXTURES = new HashMap<>();
 
-    public static void render(DrawContext ctx, float alpha) {
+    /**
+     * alpha fades the black background; logos is how visible the artwork on it is. The artwork is only
+     * shown while the background is solid, so everything on it fades as one.
+     */
+    public static void render(DrawContext ctx, float alpha, float logos) {
         int w = ctx.getScaledWindowWidth(), h = ctx.getScaledWindowHeight();
         float s = Math.min(w * 0.7f / 1184, h * 0.6f / 370); // screen units per pixel of the design
 
         ctx.getMatrices().push();
         ctx.getMatrices().translate(0, 0, 100);
         fill(ctx, 0, 0, w, h, 0x0E0E0E, alpha);
+        if (logos <= 0f) {
+            ctx.draw();
+            ctx.getMatrices().pop();
+            return;
+        }
+        ctx.getMatrices().push();
         ctx.getMatrices().translate(w / 2f, h / 2f, 0);
         ctx.getMatrices().scale(s, s, 1);
         // From here on, units are design pixels measured from the middle of the screen.
-        fill(ctx, 1, -167, 10, 160, 0xE6E6E6, alpha);
+        fill(ctx, 1, -167, 10, 160, 0xE6E6E6, 1f);
         ctx.draw();
 
         RenderSystem.enableBlend();
-        ctx.setShaderColor(1, 1, 1, alpha);
         picture(ctx, "brand", -592, -185, 552, 360, 331, 216);
         picture(ctx, "pad", 82, -171, 510, 328, 306, 197);
-
         ctx.getMatrices().pop();
-        ctx.setShaderColor(1, 1, 1, 1);
+
+        ctx.getMatrices().translate(0, 0, 10);
+        fill(ctx, 0, 0, w, h, 0x0E0E0E, 1f - logos);
+        ctx.draw();
         ctx.getMatrices().pop();
     }
 

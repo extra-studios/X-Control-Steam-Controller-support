@@ -27,22 +27,32 @@ public class SplashMixin {
         ci.cancel();
     }
 
-    /** Holds back the vanilla fade-out for a moment so our screen has time to show. */
+    // Milliseconds after loading finishes.
+    @Unique private static final long BLACK = 500L, SHOWN = 1100L, FADE_OUT = 2600L, TITLE = 4100L, END = 5300L;
+
+    /** Keeps the vanilla screen from fading until ours is ready to reveal the title screen. */
     @Inject(method = "render", at = @At("HEAD"))
     private void steampad$hold(DrawContext context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
         if (reloading || reloadCompleteTime < 0L) return; // only once loaded, and only at startup
         long now = Util.getMeasuringTimeMs();
         if (steampad$doneAt < 0L) steampad$doneAt = reloadCompleteTime;
-        reloadCompleteTime = now - steampad$doneAt < 1100L ? now : steampad$doneAt + 1100L;
+        long since = now - steampad$doneAt;
+        // 0 keeps the red screen; 1990 draws the title screen underneath; 2000 closes the overlay.
+        long pretend = since < TITLE ? 0L : since < END ? 1990L : 2000L;
+        reloadCompleteTime = now - pretend;
     }
 
     @Inject(method = "render", at = @At("TAIL"))
     private void steampad$transition(DrawContext context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
         if (steampad$doneAt < 0L) return;
-        long now = Util.getMeasuringTimeMs();
-        long since = now - steampad$doneAt;
-        float alpha = since < 600L ? since / 600f
-                : 1f - MathHelper.clamp((now - reloadCompleteTime) / 1000f - 1f, 0f, 1f);
-        LoadingScreen.render(context, MathHelper.clamp(alpha, 0f, 1f));
+        long since = Util.getMeasuringTimeMs() - steampad$doneAt;
+        float black = since < TITLE ? steampad$ramp(since, 0L, BLACK) : 1f - steampad$ramp(since, TITLE, END);
+        float logos = since < FADE_OUT ? steampad$ramp(since, BLACK, SHOWN) : 1f - steampad$ramp(since, FADE_OUT, TITLE);
+        LoadingScreen.render(context, black, logos);
+    }
+
+    @Unique
+    private static float steampad$ramp(long time, long from, long to) {
+        return MathHelper.clamp((time - from) / (float) (to - from), 0f, 1f);
     }
 }
