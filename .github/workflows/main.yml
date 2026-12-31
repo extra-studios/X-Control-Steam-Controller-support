@@ -19,25 +19,13 @@ jobs:
           java-version: "21"
 
       - uses: gradle/actions/setup-gradle@v4
-
-      - name: Find project folder
-        id: project
-        run: |
-          wrapper=$(find . -maxdepth 3 -name gradlew | sort | head -n 1)
-          if [ -z "$wrapper" ]; then
-            echo "No gradlew found"
-            exit 1
-          fi
-          echo "dir=$(dirname "$wrapper")" >> "$GITHUB_OUTPUT"
-
-      - name: Build
-        working-directory: ${{ steps.project.outputs.dir }}
-        run: |
-          chmod +x gradlew
-          ./gradlew build --stacktrace
-
-      - uses: actions/upload-artifact@v4
         with:
-          name: mod-jar
-          path: "**/build/libs/*.jar"
-          if-no-files-found: error
+          gradle-version: "8.14"
+
+      - name: Find project and build
+        run: |
+          echo "--- Files in this branch ---"
+          git ls-files | head -n 200
+
+          # Prefer the shallowest settings file, then build file
+          file=$(git ls-files | grep -E '(^|/)settings\.gradle(\.kts)?$' | awk -F/ '{print NF, $0}' | sort -n | head -n 1 | cut -d' ' -f2-)
