@@ -1,4 +1,16 @@
-# SteamPad X 1.0.1
+# SteamPad X 1.1.5
+
+New in 1.1.5: PlayStation controller support (DualShock 4 and DualSense), with matching button symbols. Haptics and battery level work over USB.
+
+New in 1.1.4: connect a Steam Controller and an Xbox controller together. The mod follows whichever you used last.
+
+New in 1.1.3: Xbox controller support. Buttons work through the standard gamepad input; on Windows it also has haptics, battery level and an XB badge on the battery icon.
+
+New in 1.1.2: controller disconnected popup, a switch for the startup screen (**Prompts, haptics... > Startup screen**) and new controller art on it.
+
+New in 1.1.1: haptic strength and per-event switches (**Prompts, haptics... > Tune haptics**), more haptic events, restyled menus, a new startup loading screen and new loading messages.
+
+New in 1.1.0: button prompts, haptics (taking damage, breaking blocks) and a low battery warning at 15%. Choose them on first start, or later under **Prompts, haptics...**.
 
 Open **SteamPad X** from the button in the top-left of the title or pause screen to see the controller guide, rebind buttons and change settings.
 In menus, the left stick or D-pad jumps between buttons and slots. LB/RB change creative tabs. The table below shows the default layout.

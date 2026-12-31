@@ -2,6 +2,6 @@
   "required": true,
   "package": "dev.steampad.mixin",
   "compatibilityLevel": "JAVA_17",
-  "client": ["MinecraftClientMixin", "KeyboardInputMixin", "KeyBindingAccessor", "MouseAccessor", "HandledScreenAccessor", "CreativeScreenAccessor", "EntryListAccessor", "MenuButtonMixin"],
+  "client": ["MinecraftClientMixin", "KeyboardInputMixin", "KeyBindingAccessor", "MouseAccessor", "HandledScreenAccessor", "CreativeScreenAccessor", "EntryListAccessor", "MenuButtonMixin", "HudMixin", "ScreenMixin", "SplashMixin", "ExplosionMixin", "WordsMixin"],
   "injectors": { "defaultRequire": 1 }
 }

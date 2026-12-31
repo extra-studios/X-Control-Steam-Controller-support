@@ -5,7 +5,7 @@ import net.minecraft.client.gui.screen.Screen;
 import org.lwjgl.glfw.GLFW;
 
 /** Click an action, then press the controller button you want for it. */
-public class BindScreen extends PadScreen {
+public class BindScreen extends PadScreen implements Capturing {
     private Action waiting;
 
     public BindScreen(Screen parent) {
@@ -32,7 +32,7 @@ public class BindScreen extends PadScreen {
     }
 
     /** Called every frame. Returns true while the controller is being read for a new binding. */
-    boolean capture() {
+    public boolean capture() {
         if (waiting == null) return false;
         int pressed = Pad.anyPressed();
         if (pressed >= 0) {
