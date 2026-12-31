@@ -1,8 +1,10 @@
-name: build
+
+name: Build SteamPad 1.21.1
 
 on:
   push:
-  pull_request:
+    branches:
+      - 1.21.1
   workflow_dispatch:
 
 permissions:
@@ -10,9 +12,7 @@ permissions:
 
 jobs:
   build:
-    name: Build 1.20.1
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+    runs-on: ubuntu-22.04
 
     steps:
       - name: Checkout repository
@@ -24,22 +24,16 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Gradle 8.8
+      - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.8'
 
-      - name: Show Gradle version
-        run: gradle --version
-
-      - name: Build project
-        working-directory: steampad-1.20.1
+      - name: Build SteamPad 1.21.1
+        working-directory: steampad-1.21.1
         run: gradle build --no-daemon
 
-      - name: Upload build JAR
+      - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
-          name: X-Control-1.20.1
-          path: steampad-1.20.1/build/libs/*.jar
-          if-no-files-found: warn
-          retention-days: 14
+          name: SteamPad-1.21.1
+          path: steampad-1.21.1/**/build/libs/*.jar
+          if-no-files-found: error
