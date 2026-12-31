@@ -26,6 +26,11 @@ public class FeedbackScreen extends PadScreen {
         } else {
             button("Tune haptics", width / 2 - 155, 175, 150, () -> client.setScreen(new HapticsScreen(this)));
             button("Done", width / 2 + 5, 175, 150, this::close);
+            button("Startup screen: " + (Config.startupScreen ? "On" : "Off"), width / 2 - 100, 199, 200, () -> {
+                Config.startupScreen = !Config.startupScreen;
+                Config.save();
+                clearAndInit();
+            });
         }
     }
 

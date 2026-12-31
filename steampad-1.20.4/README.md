@@ -1,4 +1,6 @@
-# SteamPad X 1.1.1
+# SteamPad X 1.1.2
+
+New in 1.1.2: controller disconnected popup, a switch for the startup screen (**Prompts, haptics... > Startup screen**) and new controller art on it.
 
 New in 1.1.1: haptic strength and per-event switches (**Prompts, haptics... > Tune haptics**), more haptic events, restyled menus, a new startup loading screen and new loading messages.
 

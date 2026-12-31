@@ -44,7 +44,7 @@ public final class LoadingScreen {
 
         RenderSystem.enableBlend();
         picture(ctx, "brand", -592, -185, 552, 360, 331, 216);
-        picture(ctx, "pad", 82, -171, 510, 328, 306, 197);
+        picture(ctx, "pad", 82, -188, 510, 362, 420, 298);
         ctx.getMatrices().pop();
 
         ctx.getMatrices().translate(0, 0, 10);

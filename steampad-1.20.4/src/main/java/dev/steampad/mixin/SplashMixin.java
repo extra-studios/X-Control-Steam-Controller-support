@@ -1,5 +1,6 @@
 package dev.steampad.mixin;
 
+import dev.steampad.Config;
 import dev.steampad.LoadingScreen;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.SplashOverlay;
@@ -33,7 +34,7 @@ public class SplashMixin {
     /** Keeps the vanilla screen from fading until ours is ready to reveal the title screen. */
     @Inject(method = "render", at = @At("HEAD"))
     private void steampad$hold(DrawContext context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
-        if (reloading || reloadCompleteTime < 0L) return; // only once loaded, and only at startup
+        if (reloading || reloadCompleteTime < 0L || !Config.startupScreen) return; // only once loaded, at startup
         long now = Util.getMeasuringTimeMs();
         if (steampad$doneAt < 0L) steampad$doneAt = reloadCompleteTime;
         long since = now - steampad$doneAt;

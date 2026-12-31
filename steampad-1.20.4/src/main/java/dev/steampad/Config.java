@@ -19,6 +19,7 @@ public final class Config {
     public static boolean batteryHud = true;
     public static boolean batteryWarning = true;
     public static boolean contextPrompts = true, haptics = true;
+    public static boolean startupScreen = true;
     public static int hapticStrength = 100;   // percent, 25 to 150
     public static boolean setupDone = false;  // first-start choices made
     public static float hudScale = 1f, hudX = 0f, hudY = 0f;
@@ -51,6 +52,7 @@ public final class Config {
         batteryWarning = Boolean.parseBoolean(p.getProperty("batteryWarning", "true"));
         contextPrompts = Boolean.parseBoolean(p.getProperty("contextPrompts", "true"));
         haptics = Boolean.parseBoolean(p.getProperty("haptics", "true"));
+        startupScreen = Boolean.parseBoolean(p.getProperty("startupScreen", "true"));
         hapticStrength = Math.max(25, Math.min(150, (int) number(p, "hapticStrength", 100)));
         for (Haptics h : Haptics.values()) h.on = Boolean.parseBoolean(p.getProperty("haptic." + h.name(), "true"));
         setupDone = Boolean.parseBoolean(p.getProperty("setupDone", "false"));
@@ -80,6 +82,7 @@ public final class Config {
         p.setProperty("batteryWarning", String.valueOf(batteryWarning));
         p.setProperty("contextPrompts", String.valueOf(contextPrompts));
         p.setProperty("haptics", String.valueOf(haptics));
+        p.setProperty("startupScreen", String.valueOf(startupScreen));
         p.setProperty("hapticStrength", String.valueOf(hapticStrength));
         for (Haptics h : Haptics.values()) p.setProperty("haptic." + h.name(), String.valueOf(h.on));
         p.setProperty("setupDone", String.valueOf(setupDone));

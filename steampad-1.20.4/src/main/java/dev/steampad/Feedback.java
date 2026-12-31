@@ -11,7 +11,7 @@ import net.minecraft.util.math.BlockPos;
 
 /** Low battery warning and haptics, checked once per frame. */
 public final class Feedback {
-    private static boolean warned, wasGrounded, bitten, flashed;
+    private static boolean hadPad, warned, wasGrounded, bitten, flashed;
     private static ClientPlayerEntity lastPlayer;
     private static float lastHealth;
     private static int lastLevel;
@@ -30,10 +30,17 @@ public final class Feedback {
     }
 
     static void update(MinecraftClient mc) {
+        if (hadPad != Pad.connected) {
+            if (!Pad.connected) {
+                mc.getToastManager().add(new PadToast("haptics", "Controller disconnected", "Reconnect to play"));
+            }
+            hadPad = Pad.connected;
+        }
+
         int level = Battery.percent;
         if (Battery.charging || level > 20) warned = false;
         else if (Config.batteryWarning && !warned && level >= 0 && level <= 15) {
-            mc.getToastManager().add(new BatteryToast(level));
+            mc.getToastManager().add(new PadToast("low_battery", "Controller battery low", level + "% left"));
             warned = true;
         }
 
