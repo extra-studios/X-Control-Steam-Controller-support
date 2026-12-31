@@ -29,3 +29,24 @@ jobs:
 
           # Prefer the shallowest settings file, then build file
           file=$(git ls-files | grep -E '(^|/)settings\.gradle(\.kts)?$' | awk -F/ '{print NF, $0}' | sort -n | head -n 1 | cut -d' ' -f2-)
+          if [ -z "$file" ]; then
+            file=$(git ls-files | grep -E '(^|/)build\.gradle(\.kts)?$' | awk -F/ '{print NF, $0}' | sort -n | head -n 1 | cut -d' ' -f2-)
+          fi
+          if [ -z "$file" ]; then
+            echo "No Gradle project found in this branch"
+            exit 1
+          fi
+
+          cd "$(dirname "$file")"
+          echo "Building in $(pwd)"
+          if [ -f gradlew ] && [ -f gradle/wrapper/gradle-wrapper.jar ]; then
+            bash gradlew build --stacktrace
+          else
+            gradle build --stacktrace
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mod-jar
+          path: "**/build/libs/*.jar"
+          if-no-files-found: error
