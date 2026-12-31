@@ -12,6 +12,8 @@ public final class Pad {
     private static final boolean[] before = new boolean[COUNT];
     private static final boolean[] blocked = new boolean[COUNT];
     public static boolean connected;
+    /** The controller in use identifies itself as made by Sony. */
+    public static boolean sony;
     public static float leftX, leftY, rightX, rightY;
 
     /** First button that went down this frame, or -1. Used by the rebind screen. */
@@ -22,11 +24,10 @@ public final class Pad {
 
     public static void poll() {
         System.arraycopy(now, 0, before, 0, COUNT);
-        boolean found = false;
-        for (int id = GLFW.GLFW_JOYSTICK_1; id <= GLFW.GLFW_JOYSTICK_LAST && !found; id++) {
-            found = GLFW.glfwJoystickIsGamepad(id) && GLFW.glfwGetGamepadState(id, STATE);
-        }
+        boolean found = choose();
         connected = found;
+        String guid = found ? GLFW.glfwGetJoystickGUID(current) : null;
+        sony = guid != null && guid.length() > 12 && guid.startsWith("4c05", 8);
         for (int i = 0; i <= GLFW.GLFW_GAMEPAD_BUTTON_LAST; i++) {
             now[i] = found && STATE.buttons(i) == GLFW.GLFW_PRESS;
         }
@@ -39,6 +40,46 @@ public final class Pad {
         leftY = found ? axis(GLFW.GLFW_GAMEPAD_AXIS_LEFT_Y) : 0f;
         rightX = found ? axis(GLFW.GLFW_GAMEPAD_AXIS_RIGHT_X) : 0f;
         rightY = found ? axis(GLFW.GLFW_GAMEPAD_AXIS_RIGHT_Y) : 0f;
+    }
+
+    private static int current = -1;
+
+    /** Follows whichever connected controller was used last, and reads it into STATE. */
+    private static boolean choose() {
+        if (current < 0 || !read(current) || !inUse()) {
+            for (int id = GLFW.GLFW_JOYSTICK_1; id <= GLFW.GLFW_JOYSTICK_LAST; id++) {
+                if (id != current && read(id) && inUse()) {
+                    current = id;
+                    return true;
+                }
+            }
+        }
+        if (current >= 0 && read(current)) return true;
+        // The one in use has gone: fall back to any other.
+        for (int id = GLFW.GLFW_JOYSTICK_1; id <= GLFW.GLFW_JOYSTICK_LAST; id++) {
+            if (read(id)) {
+                current = id;
+                return true;
+            }
+        }
+        current = -1;
+        return false;
+    }
+
+    private static boolean read(int id) {
+        return GLFW.glfwJoystickIsGamepad(id) && GLFW.glfwGetGamepadState(id, STATE);
+    }
+
+    /** A button, trigger or firm stick push. Small stick drift does not count. */
+    private static boolean inUse() {
+        for (int i = 0; i <= GLFW.GLFW_GAMEPAD_BUTTON_LAST; i++) {
+            if (STATE.buttons(i) == GLFW.GLFW_PRESS) return true;
+        }
+        for (int i = GLFW.GLFW_GAMEPAD_AXIS_LEFT_X; i <= GLFW.GLFW_GAMEPAD_AXIS_RIGHT_Y; i++) {
+            if (Math.abs(STATE.axes(i)) > 0.5f) return true;
+        }
+        return STATE.axes(GLFW.GLFW_GAMEPAD_AXIS_LEFT_TRIGGER) > 0f
+                || STATE.axes(GLFW.GLFW_GAMEPAD_AXIS_RIGHT_TRIGGER) > 0f;
     }
 
     private static float axis(int index) {

@@ -1,4 +1,8 @@
-# SteamPad X 1.1.3
+# SteamPad X 1.1.5
+
+New in 1.1.5: PlayStation controller support (DualShock 4 and DualSense), with matching button symbols. Haptics and battery level work over USB.
+
+New in 1.1.4: connect a Steam Controller and an Xbox controller together. The mod follows whichever you used last.
 
 New in 1.1.3: Xbox controller support. Buttons work through the standard gamepad input; on Windows it also has haptics, battery level and an XB badge on the battery icon.
 

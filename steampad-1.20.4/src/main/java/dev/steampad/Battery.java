@@ -14,6 +14,7 @@ public final class Battery {
     public static volatile boolean charging, wired;
     /** True while the controller in use is an Xbox one. */
     public static volatile boolean xbox;
+    public static volatile boolean playStation;
     private static boolean started;
 
     public static synchronized void start() {
@@ -31,16 +32,18 @@ public final class Battery {
             HidServices services = HidManager.getHidServices(spec);
             HidDevice pad = null; // the one that reported its battery
             long nextCheck = 0;
-            int slot = -1; // XInput slot of an Xbox controller
+            HidDevice sony = null;
             while (true) {
                 if (System.currentTimeMillis() >= nextCheck) {
                     pad = null;
+                    sony = null;
                     boolean steamHardware = false, microsoftPad = false;
                     for (HidDevice d : services.getAttachedHidDevices()) {
                         int product = d.getProductId() & 0xFFFF;
                         if ((d.getVendorId() & 0xFFFF) == 0x045E && d.getUsagePage() == 1
                                 && (d.getUsage() == 4 || d.getUsage() == 5) && product != 0x028E) microsoftPad = true;
                         if ((d.getVendorId() & 0xFFFF) == 0x28DE && product >= 0x1302 && product <= 0x1305) steamHardware = true;
+                        if (PlayStation.matches(d)) sony = d;
                         if ((d.getVendorId() & 0xFFFF) != 0x28DE || product < 0x1302 || product > 0x1305) continue;
                         if ((d.getUsagePage() & 0xFFFF) != 0xFF00 || !d.open()) continue;
                         boolean found;
@@ -54,11 +57,15 @@ public final class Battery {
                             break;
                         }
                     }
-                    slot = pad == null ? Xbox.slot() : -1;
+                    int slot = pad == null ? Xbox.slot() : -1;
                     // Steam's own virtual pad also shows up in XInput, so rule that out.
-                    xbox = slot >= 0 && (microsoftPad || !steamHardware);
+                    playStation = pad == null && sony != null;
+                    xbox = slot >= 0 && (microsoftPad || (!steamHardware && sony == null));
                     if (xbox) {
                         Xbox.readBattery(slot);
+                    } else if (playStation) {
+                        PlayStation.readBattery(sony);
+                        wired = false;
                     } else if (pad == null) {
                         percent = -1;
                         wired = false;
@@ -67,17 +74,7 @@ public final class Battery {
                     }
                     nextCheck = System.currentTimeMillis() + (pad != null ? 30_000 : 10_000);
                 }
-                if (System.currentTimeMillis() < rumbleEnd) {
-                    if (pad != null) {
-                        buzz(pad);
-                    } else if (xbox) {
-                        while (System.currentTimeMillis() < rumbleEnd) {
-                            Xbox.rumble(slot, strength);
-                            Thread.sleep(20);
-                        }
-                        Xbox.rumble(slot, 0);
-                    }
-                }
+                if (System.currentTimeMillis() < rumbleEnd) buzz(pad, sony);
                 Thread.sleep(20);
             }
         } catch (Throwable e) {
@@ -113,20 +110,23 @@ public final class Battery {
         return false;
     }
 
-    /** Opens the controller just long enough to buzz, then lets go. */
-    private static void buzz(HidDevice d) throws InterruptedException {
-        if (!d.open()) {
-            rumbleEnd = 0;
-            return;
-        }
+    /** Buzzes the Steam Controller and any Xbox controller, opening the first only while needed. */
+    private static void buzz(HidDevice steam, HidDevice sony) throws InterruptedException {
+        boolean open = steam != null && steam.open();
+        boolean sonyOpen = sony != null && sony.open();
         try {
             while (System.currentTimeMillis() < rumbleEnd) {
-                send(d, strength);
-                Thread.sleep(40);
+                if (open) send(steam, strength);
+                Xbox.rumble(strength);
+                if (sonyOpen) PlayStation.rumble(sony, strength);
+                Thread.sleep(30);
             }
-            send(d, 0);
+            if (open) send(steam, 0);
+            Xbox.rumble(0);
+            if (sonyOpen) PlayStation.rumble(sony, 0);
         } finally {
-            d.close();
+            if (open) steam.close();
+            if (sonyOpen) sony.close();
         }
     }
 

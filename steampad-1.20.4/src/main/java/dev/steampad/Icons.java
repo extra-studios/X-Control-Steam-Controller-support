@@ -35,6 +35,7 @@ public final class Icons {
         int color = level <= 20 ? 0xFFE04040 : white;
         for (int i = 0; i < bars; i++) ctx.fill(x + 2 + i * 3, y + 2, x + 4 + i * 3, y + 7, color);
         if (Battery.xbox) ButtonIcons.draw(ctx, "xbox", x - 3, y - 9, 12); // badge on the battery's corner
+        if (Battery.playStation) ButtonIcons.draw(ctx, "ps", x - 3, y - 9, 12);
     }
 
     public static String text() {

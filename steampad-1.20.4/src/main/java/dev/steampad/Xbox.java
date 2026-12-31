@@ -41,10 +41,12 @@ final class Xbox {
         Battery.percent = type == 2 || type == 3 ? new int[]{5, 15, 60, 100}[level] : -1;
     }
 
-    static void rumble(int slot, int power) {
+    /** Sets both motors on every XInput controller; empty slots ignore it. */
+    static void rumble(int power) {
+        if (setState == null) return;
         Memory motors = new Memory(4);
         motors.setShort(0, (short) power);
         motors.setShort(2, (short) power);
-        setState.invokeInt(new Object[]{slot, motors});
+        for (int i = 0; i < 4; i++) setState.invokeInt(new Object[]{i, motors});
     }
 }
